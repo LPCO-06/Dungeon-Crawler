@@ -65,6 +65,18 @@ public class PlayerCombat : NetworkBehaviour
         }
     }
 
+    public AbilitySO GetAbility(int slotIndex)
+    {
+        if (abilities == null || slotIndex < 0 || slotIndex >= abilities.Length) return null;
+        return abilities[slotIndex];
+    }
+
+    public float GetRemainingCooldown(int slotIndex)
+    {
+        if (cooldownTimers == null || slotIndex < 0 || slotIndex >= cooldownTimers.Length) return 0f;
+        return Mathf.Max(0f, cooldownTimers[slotIndex]);
+    }
+
     private void Update()
     {
         for (int i = 0; i < cooldownTimers.Length; i++)

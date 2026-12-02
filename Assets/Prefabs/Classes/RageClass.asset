@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: beeb3c0cf6c548948a3efb22b5e23ef6, type: 3}
-  m_Name: Wolf
+  m_Name: RageClass
   m_EditorClassIdentifier: 
-  className: Wolf
-  maxHealth: 10000
-  moveSpeed: 5.5
-  primaryAttack: {fileID: 11400000, guid: a87978999aad81e46864545d697ba87b, type: 2}
-  secondaryAttack: {fileID: 11400000, guid: 6f987670ffad44346bd3e17c548ce666, type: 2}
-  skill1: {fileID: 11400000, guid: 5756da495071a914b9e28cb95632ff7b, type: 2}
+  className: Berserker
+  classDescription: The Berserker is a high-damage, melee-focused class which often
+    sacrifices their own health or defenses to gain unmatched offensive output, making
+    them powerful yet vulnerable.
+  maxHealth: 20
+  moveSpeed: 7
+  primaryAttack: {fileID: 0}
+  secondaryAttack: {fileID: 0}
+  skill1: {fileID: 0}
   skill2: {fileID: 0}

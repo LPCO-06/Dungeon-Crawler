@@ -2744,6 +2744,7 @@ GameObject:
   - component: {fileID: 1842270366}
   - component: {fileID: 1842270365}
   - component: {fileID: 1842270369}
+  - component: {fileID: 1842270370}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2856,6 +2857,26 @@ MonoBehaviour:
   hostButton: {fileID: 941770760}
   joinButton: {fileID: 457865628}
   statusText: {fileID: 1006631024}
+--- !u!114 &1842270370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842270364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc37419bbce4c564584dd2288bd67c26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hudRoot: {fileID: 0}
+  heartsContainer: {fileID: 0}
+  heartSlotPrefab: {fileID: 4821669416658445545, guid: e3ef4b6c52c0f7a41b7d48541363aab5, type: 3}
+  emptyHeartSprite: {fileID: 21300000, guid: 95f10f8ff4356374b8c8f563d02d23c8, type: 3}
+  quarterHeartSprite: {fileID: 21300000, guid: 3ad7128b7cb72f646a9d9f5910771b2f, type: 3}
+  halfHeartSprite: {fileID: 21300000, guid: 137b8853f3b95fd4a82e8fca6615d31a, type: 3}
+  threeQuarterHeartSprite: {fileID: 21300000, guid: 062b0150834f33f4d88dbff6533bda05, type: 3}
+  fullHeartSprite: {fileID: 21300000, guid: 8ae3e87e711ff76428c4a04b648fc3cf, type: 3}
 --- !u!1 &1998777131
 GameObject:
   m_ObjectHideFlags: 0

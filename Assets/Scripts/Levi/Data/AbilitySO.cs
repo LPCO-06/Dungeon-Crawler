@@ -27,6 +27,8 @@ public class AbilitySO : ScriptableObject
     public GameObject projectilePrefab;
     public float projectileSpeed = 14f;
 
+    [Header("UI")] public Sprite icon;
+
     public void Activate(Transform caster, LayerMask enemyLayers)
     {
         if (attackType == AttackType.Projectile)

@@ -5,6 +5,7 @@ public class PlayerClassSO : ScriptableObject
 {
     [Header("Class Identity")]
     public string className = "Wolf";
+    public string classDescription = "Lorem ipsum.";
 
     [Header("Base Stats")]
     public float maxHealth = 16f;
@@ -15,4 +16,6 @@ public class PlayerClassSO : ScriptableObject
     public AbilitySO secondaryAttack;
     public AbilitySO skill1;
     public AbilitySO skill2;
+
+    [Header("UI")] public Sprite icon;
 }

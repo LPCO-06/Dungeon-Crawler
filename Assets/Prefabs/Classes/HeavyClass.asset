@@ -10,11 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: beeb3c0cf6c548948a3efb22b5e23ef6, type: 3}
-  m_Name: Roadman
+  m_Name: HeavyClass
   m_EditorClassIdentifier: 
-  className: Wolf
-  maxHealth: 16
-  moveSpeed: 7
+  className: Percussion
+  classDescription: Percussion embodies strength. Percussion wields a ton-weighing
+    hammer. Percussion swings through anything and everyone. Percussion thinks he
+    is the strongest. Percussion is very, very mistaken.
+  maxHealth: 24
+  moveSpeed: 4
   primaryAttack: {fileID: 0}
   secondaryAttack: {fileID: 0}
   skill1: {fileID: 0}

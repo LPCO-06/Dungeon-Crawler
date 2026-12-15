@@ -24,6 +24,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private InputActionReference lookActionReference;
 
     private CharacterController controller;
+    private StatusEffectController statusController;
     private Camera mainCamera;
     private Vector2 currentInput;
     private Vector2 smoothedInput;
@@ -36,6 +37,7 @@ public class PlayerController : NetworkBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        statusController = GetComponent<StatusEffectController>();
     }
 
     protected override void OnSpawned()
@@ -69,6 +71,11 @@ public class PlayerController : NetworkBehaviour
     {
         if (!isOwner) return;
 
+        if (statusController != null && statusController.IsStunned)
+        {
+            return;
+        }
+
         GatherInput();
         Vector3 moveDirection = HandleMovement();
         HandleRotation(moveDirection);
@@ -85,8 +92,14 @@ public class PlayerController : NetworkBehaviour
 
     private Vector3 HandleMovement()
     {
+        if (statusController != null && statusController.IsRooted)
+        {
+            return Vector3.zero;
+        }
+
+        float speedMult = statusController != null ? statusController.MoveSpeedMultiplier : 1f;
         Vector3 moveDirection = new Vector3(smoothedInput.x, 0f, smoothedInput.y).normalized;
-        Vector3 motion = moveDirection * (moveSpeed * smoothedInput.magnitude);
+        Vector3 motion = moveDirection * (moveSpeed * speedMult * smoothedInput.magnitude);
 
         if (controller.isGrounded)
             verticalVelocity = -2.0f;

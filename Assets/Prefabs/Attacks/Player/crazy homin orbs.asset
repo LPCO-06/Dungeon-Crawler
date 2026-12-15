@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbfd7871e2cf4548855293d038224c4, type: 3}
+  m_Name: crazy homin orbs
+  m_EditorClassIdentifier: 
+  abilityName: Slash
+  description: 
+  icon: {fileID: 0}
+  cooldown: 0.1
+  healthCost: 0
+  deliveries:
+  - rid: 4128110162865291545
+  onCastEffects:
+  - rid: 4128110162865291630
+  onHitEffects:
+  - rid: 4128110162865291546
+  - rid: 4128110162865291547
+  attackType: 2
+  damage: 1
+  knockbackForce: 20
+  range: 2.5
+  hitAngle: 120
+  originOffset: {x: 0, y: 0.5, z: 0.5}
+  projectilePrefab: {fileID: 243842893384600092, guid: 58674617a31910344ab38bf4740a424f, type: 3}
+  projectileSpeed: 20
+  references:
+    version: 2
+    RefIds:
+    - rid: 4128110162865291545
+      type: {class: ProjectileDelivery, ns: , asm: Assembly-CSharp}
+      data:
+        targetFilter: 0
+        projectilePrefab: {fileID: 243842893384600092, guid: 58674617a31910344ab38bf4740a424f, type: 3}
+        speed: 20
+        lifetime: 3
+        originOffset: {x: 0, y: 0, z: 0}
+        projectileCount: 3
+        spreadAngle: 30
+        pierceCount: 0
+        homingStrength: 5
+        isGrapplingHook: 0
+    - rid: 4128110162865291546
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damage: 1
+        missingHealthBonusMultiplier: 0
+        bonusPerPierce: 0
+        isolatedBonusMultiplier: 0
+        isolatedCheckRadius: 3.5
+    - rid: 4128110162865291547
+      type: {class: KnockbackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        force: 20
+        directionMode: 0
+    - rid: 4128110162865291630
+      type: {class: SelfKnockbackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        force: 8
+        localDirection: {x: 0, y: 0, z: -1}

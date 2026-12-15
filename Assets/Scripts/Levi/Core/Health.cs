@@ -11,6 +11,7 @@ public class Health : NetworkBehaviour
     // SyncVar automatically synchronizes health & death state from Server to all Clients
     private SyncVar<float> currentHealth = new SyncVar<float>(100f);
     private SyncVar<bool> isDead = new SyncVar<bool>(false);
+    private StatusEffectController statusController;
 
     [Header("Events")]
     public UnityEvent<float, float> onHealthChanged;
@@ -19,6 +20,11 @@ public class Health : NetworkBehaviour
     public float CurrentHealth => currentHealth.value;
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead.value;
+
+    private void Awake()
+    {
+        statusController = GetComponent<StatusEffectController>();
+    }
 
     protected override void OnSpawned()
     {
@@ -65,11 +71,25 @@ public class Health : NetworkBehaviour
     /// <summary>
     /// Server-authoritative damage application.
     /// </summary>
-    public bool TakeDamage(float amount)
+    public bool TakeDamage(float amount, bool bypassModifiers = false, bool allowTetherEcho = true)
     {
         if (!isServer || isDead.value || amount <= 0f) return false;
 
-        currentHealth.value = Mathf.Clamp(currentHealth.value - amount, 0f, maxHealth);
+        float finalAmount = amount;
+        if (!bypassModifiers && statusController != null)
+        {
+            finalAmount = statusController.ModifyIncomingDamage(finalAmount);
+        }
+
+        float minHealth = (!bypassModifiers && statusController != null && statusController.PreventsLethalDamage) ? 1f : 0f;
+        float previousHealth = currentHealth.value;
+        currentHealth.value = Mathf.Clamp(currentHealth.value - finalAmount, minHealth, maxHealth);
+        float actualDamageDealt = previousHealth - currentHealth.value;
+
+        if (statusController != null && actualDamageDealt > 0f)
+        {
+            statusController.NotifyDamageTaken(actualDamageDealt, allowTetherEcho);
+        }
 
         if (currentHealth.value <= 0f)
         {

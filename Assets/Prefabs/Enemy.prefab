@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 6961126647314638614}
   - component: {fileID: 5792800171597865773}
   - component: {fileID: 6055370005309006508}
+  - component: {fileID: 8639040894854092703}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Enemy
@@ -238,7 +239,7 @@ MonoBehaviour:
   _invertedPathToNearestParent: 
   _directChildren: []
   isKnockbackImmune: 0
-  drag: 7
+  drag: 8
 --- !u!114 &6961126647314638614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,3 +328,26 @@ MonoBehaviour:
   _ownerAuth: 0
   _interpolationTiming: 0
   _adaptiveSynchronization: 2
+--- !u!114 &8639040894854092703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7643729495923146870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 970d29c92a9b3844083bbb6d56b92f13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []

@@ -10,11 +10,12 @@ public class KnockbackReceiver : NetworkBehaviour
 
     private NavMeshAgent agent;
     private CharacterController characterController;
+    private StatusEffectController statusController;
     private Vector3 impactVelocity;
 
     public bool IsKnockbackImmune
     {
-        get => isKnockbackImmune;
+        get => isKnockbackImmune || (statusController != null && statusController.IsKnockbackImmune);
         set => isKnockbackImmune = value;
     }
 
@@ -24,6 +25,7 @@ public class KnockbackReceiver : NetworkBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         characterController = GetComponent<CharacterController>();
+        statusController = GetComponent<StatusEffectController>();
     }
 
     /// <summary>
@@ -32,7 +34,7 @@ public class KnockbackReceiver : NetworkBehaviour
     /// </summary>
     public void ApplyKnockback(Vector3 direction, float force)
     {
-        if (!isServer || isKnockbackImmune || force <= 0f) return;
+        if (!isServer || IsKnockbackImmune || force <= 0f) return;
 
         direction.y = 0f;
         if (direction.sqrMagnitude < 0.001f) return;

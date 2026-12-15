@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 1989747412311976561}
   - component: {fileID: -4490508619472124184}
   - component: {fileID: -1259888643131390914}
+  - component: {fileID: 7377741655818018213}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -439,3 +440,26 @@ MonoBehaviour:
   localPlayerColor: {r: 0.24147719, g: 1, b: 0.19999999, a: 0.3137255}
   showTeammateRing: 1
   teammateColor: {r: 1, g: 1, b: 1, a: 0.35}
+--- !u!114 &7377741655818018213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5463457951810445248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 970d29c92a9b3844083bbb6d56b92f13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []

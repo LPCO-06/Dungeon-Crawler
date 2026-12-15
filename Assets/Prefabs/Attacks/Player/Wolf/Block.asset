@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbfd7871e2cf4548855293d038224c4, type: 3}
+  m_Name: Block
+  m_EditorClassIdentifier: 
+  abilityName: Block
+  description: 
+  icon: {fileID: 0}
+  cooldown: 0.5
+  healthCost: 0
+  deliveries:
+  - rid: 4128110162865291647
+  onCastEffects:
+  - rid: 4128110162865291648
+  - rid: 4128110162865291649
+  onHitEffects: []
+  attackType: 0
+  damage: 20
+  knockbackForce: 6
+  range: 2.5
+  hitAngle: 120
+  originOffset: {x: 0, y: 1, z: 0.1}
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 14
+  references:
+    version: 2
+    RefIds:
+    - rid: 4128110162865291647
+      type: {class: SelfDelivery, ns: , asm: Assembly-CSharp}
+      data:
+        targetFilter: 0
+    - rid: 4128110162865291648
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 9
+        duration: 2
+        magnitude: 0.35
+        maxStacks: 1
+    - rid: 4128110162865291649
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 2
+        duration: 2
+        magnitude: 0.35
+        maxStacks: 1

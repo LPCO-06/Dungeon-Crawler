@@ -19,6 +19,7 @@ public class EnemyCombat : NetworkBehaviour
 
     private EnemyMovementAI movementAI;
     private KnockbackReceiver knockbackReceiver;
+    private StatusEffectController statusController;
     private float cooldownTimer;
     private bool isAttacking;
 
@@ -28,6 +29,7 @@ public class EnemyCombat : NetworkBehaviour
     {
         movementAI = GetComponent<EnemyMovementAI>();
         knockbackReceiver = GetComponent<KnockbackReceiver>();
+        statusController = GetComponent<StatusEffectController>();
     }
 
     private void Update()
@@ -45,7 +47,8 @@ public class EnemyCombat : NetworkBehaviour
             return;
         }
 
-        if (knockbackReceiver != null && knockbackReceiver.IsKnockedBack)
+        if ((knockbackReceiver != null && knockbackReceiver.IsKnockedBack)
+            || (statusController != null && statusController.IsStunned))
         {
             return;
         }
@@ -64,7 +67,8 @@ public class EnemyCombat : NetworkBehaviour
 
         yield return new WaitForSeconds(attackWindup);
 
-        if (knockbackReceiver == null || !knockbackReceiver.IsKnockedBack)
+        if ((knockbackReceiver == null || !knockbackReceiver.IsKnockedBack)
+            && (statusController == null || !statusController.IsStunned))
         {
             enemyAttack.Activate(transform, targetLayers);
         }

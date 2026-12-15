@@ -34,6 +34,7 @@ public class EnemyMovementAI : NetworkBehaviour
 
     private NavMeshAgent agent;
     private KnockbackReceiver knockbackReceiver;
+    private StatusEffectController statusController;
 
     public Transform CurrentTarget => target;
 
@@ -41,6 +42,7 @@ public class EnemyMovementAI : NetworkBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         knockbackReceiver = GetComponent<KnockbackReceiver>();
+        statusController = GetComponent<StatusEffectController>();
 
         agent.updateRotation = false;
         knockbackReceiver.IsKnockbackImmune = knockbackImmune;
@@ -70,7 +72,7 @@ public class EnemyMovementAI : NetworkBehaviour
 
         knockbackReceiver.IsKnockbackImmune = knockbackImmune;
 
-        if (knockbackReceiver.IsKnockedBack)
+        if (knockbackReceiver.IsKnockedBack || (statusController != null && (statusController.IsStunned || statusController.IsRooted)))
         {
             if (agent.hasPath) agent.ResetPath();
             return;
@@ -113,6 +115,8 @@ public class EnemyMovementAI : NetworkBehaviour
         {
             if (playerObj.TryGetComponent<Health>(out Health playerHealth) && playerHealth.IsDead)
                 continue;
+            if (playerObj.TryGetComponent<StatusEffectController>(out StatusEffectController playerStatus) && playerStatus.IsInvisible)
+                continue;
 
             float distSqr = (playerObj.transform.position - transform.position).sqrMagnitude;
             if (distSqr < closestDistSqr)
@@ -127,9 +131,10 @@ public class EnemyMovementAI : NetworkBehaviour
 
     private void HandleHeavyMelee(float distance)
     {
+        float speedMult = statusController != null ? statusController.MoveSpeedMultiplier : 1f;
         if (distance > heavyStopDistance)
         {
-            agent.speed = advanceSpeed;
+            agent.speed = advanceSpeed * speedMult;
             agent.SetDestination(target.position);
         }
         else
@@ -140,14 +145,15 @@ public class EnemyMovementAI : NetworkBehaviour
 
     private void HandleSpacingMovement(float distance, float minRange, float maxRange)
     {
+        float speedMult = statusController != null ? statusController.MoveSpeedMultiplier : 1f;
         if (distance > maxRange)
         {
-            agent.speed = advanceSpeed;
+            agent.speed = advanceSpeed * speedMult;
             agent.SetDestination(target.position);
         }
         else if (distance < minRange)
         {
-            agent.speed = retreatSpeed;
+            agent.speed = retreatSpeed * speedMult;
             Vector3 dirAwayFromPlayer = (transform.position - target.position).normalized;
             Vector3 retreatPoint = transform.position + dirAwayFromPlayer * (minRange - distance + 1f);
 

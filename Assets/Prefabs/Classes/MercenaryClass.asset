@@ -17,7 +17,10 @@ MonoBehaviour:
     defeating them swiftly using a knife and a pistol.
   maxHealth: 16
   moveSpeed: 7
-  primaryAttack: {fileID: 0}
-  secondaryAttack: {fileID: 0}
-  skill1: {fileID: 0}
-  skill2: {fileID: 0}
+  primaryAttack: {fileID: 11400000, guid: aa4b9e24d57c77844aaab7fb57ebbbe6, type: 2}
+  secondaryAttack: {fileID: 11400000, guid: 7b5aeb3c364e5b74988651e03c532ebd, type: 2}
+  skill1a: {fileID: 0}
+  skill1b: {fileID: 0}
+  skill2a: {fileID: 0}
+  skill2b: {fileID: 0}
+  icon: {fileID: 0}

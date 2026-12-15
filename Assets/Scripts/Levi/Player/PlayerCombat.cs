@@ -18,6 +18,12 @@ public class PlayerCombat : NetworkBehaviour
 
     private AbilitySO[] abilities = new AbilitySO[4];
     private float[] cooldownTimers = new float[4];
+    private StatusEffectController statusController;
+
+    private void Awake()
+    {
+        statusController = GetComponent<StatusEffectController>();
+    }
 
     protected override void OnSpawned()
     {
@@ -52,12 +58,12 @@ public class PlayerCombat : NetworkBehaviour
         if (actionRef != null) actionRef.action.Disable();
     }
 
-    public void EquipClassAbilities(PlayerClassSO playerClass)
+    public void EquipClassAbilities(PlayerClassSO playerClass, bool useSkill1b = false, bool useSkill2b = false)
     {
         abilities[0] = playerClass.primaryAttack;
         abilities[1] = playerClass.secondaryAttack;
-        abilities[2] = playerClass.skill1;
-        abilities[3] = playerClass.skill2;
+        abilities[2] = playerClass.GetSkill1(useSkill1b);
+        abilities[3] = playerClass.GetSkill2(useSkill2b);
 
         for (int i = 0; i < cooldownTimers.Length; i++)
         {
@@ -88,6 +94,7 @@ public class PlayerCombat : NetworkBehaviour
         }
 
         if (!isOwner) return;
+        if (statusController != null && statusController.IsStunned) return;
 
         if (IsTriggered(primaryAction)) TryUseAbility(0);
         if (IsTriggered(secondaryAction)) TryUseAbility(1);
@@ -105,7 +112,10 @@ public class PlayerCombat : NetworkBehaviour
         AbilitySO ability = abilities[slotIndex];
         if (ability == null || cooldownTimers[slotIndex] > 0f) return;
 
-        cooldownTimers[slotIndex] = ability.cooldown;
+        float atkSpeed = (statusController != null && statusController.AttackSpeedMultiplier > 0f)
+            ? statusController.AttackSpeedMultiplier
+            : 1f;
+        cooldownTimers[slotIndex] = ability.cooldown / atkSpeed;
         RequestUseAbilityServerRpc(slotIndex, transform.position, transform.rotation);
     }
 
@@ -143,8 +153,8 @@ public class PlayerCombat : NetworkBehaviour
             PlayerClassSO previewClass = classManager.StartingClass;
             if (previewClass.primaryAttack != null) previewClass.primaryAttack.DrawGizmo(transform, slotColors[0]);
             if (previewClass.secondaryAttack != null) previewClass.secondaryAttack.DrawGizmo(transform, slotColors[1]);
-            if (previewClass.skill1 != null) previewClass.skill1.DrawGizmo(transform, slotColors[2]);
-            if (previewClass.skill2 != null) previewClass.skill2.DrawGizmo(transform, slotColors[3]);
+            if (previewClass.skill1a != null) previewClass.skill1a.DrawGizmo(transform, slotColors[2]);
+            if (previewClass.skill2a != null) previewClass.skill2a.DrawGizmo(transform, slotColors[3]);
         }
     }
 }

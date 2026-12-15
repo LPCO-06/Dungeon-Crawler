@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbfd7871e2cf4548855293d038224c4, type: 3}
+  m_Name: Sweep
+  m_EditorClassIdentifier: 
+  abilityName: Sweep
+  description: 
+  icon: {fileID: 0}
+  cooldown: 1
+  healthCost: 0
+  deliveries:
+  - rid: 4128110162865291663
+  onCastEffects: []
+  onHitEffects:
+  - rid: 4128110162865291664
+  - rid: 4128110162865291665
+  - rid: 4128110162865291666
+  - rid: 4128110162865291721
+  attackType: 0
+  damage: 20
+  knockbackForce: 6
+  range: 2.5
+  hitAngle: 120
+  originOffset: {x: 0, y: 1, z: 0.1}
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 14
+  references:
+    version: 2
+    RefIds:
+    - rid: 4128110162865291663
+      type: {class: MeleeArcDelivery, ns: , asm: Assembly-CSharp}
+      data:
+        targetFilter: 0
+        range: 3.5
+        hitAngle: 160
+        originOffset: {x: 0, y: 1, z: 0.1}
+        repeatCount: 1
+        repeatInterval: 0.15
+    - rid: 4128110162865291664
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damage: 0
+        missingHealthBonusMultiplier: 0
+        bonusPerPierce: 0
+        isolatedBonusMultiplier: 0
+        isolatedCheckRadius: 3.5
+    - rid: 4128110162865291665
+      type: {class: KnockbackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        force: 16
+        directionMode: 0
+    - rid: 4128110162865291666
+      type: {class: SelfKnockbackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        force: 12
+        localDirection: {x: 0, y: 0, z: -1}
+    - rid: 4128110162865291721
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 0
+        duration: 0.5
+        magnitude: 0.35
+        maxStacks: 1

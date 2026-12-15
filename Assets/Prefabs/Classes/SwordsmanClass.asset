@@ -15,9 +15,12 @@ MonoBehaviour:
   className: Wolf
   classDescription: A strong melee class that focuses on closing the space and attacks
     with a sword and shield.
-  maxHealth: 10000
+  maxHealth: 16
   moveSpeed: 5.5
   primaryAttack: {fileID: 11400000, guid: a87978999aad81e46864545d697ba87b, type: 2}
-  secondaryAttack: {fileID: 11400000, guid: 6f987670ffad44346bd3e17c548ce666, type: 2}
-  skill1: {fileID: 11400000, guid: 5756da495071a914b9e28cb95632ff7b, type: 2}
-  skill2: {fileID: 0}
+  secondaryAttack: {fileID: 11400000, guid: 8352fbd6a518f87488fa864d21cfcd68, type: 2}
+  skill1a: {fileID: 11400000, guid: ad16970a6ef2a554fae56e84dc035a88, type: 2}
+  skill1b: {fileID: 11400000, guid: 3831cbb469e89c449becee85e77c1123, type: 2}
+  skill2a: {fileID: 11400000, guid: e87cd07d3574bfd479c8411a105413ef, type: 2}
+  skill2b: {fileID: 11400000, guid: 49b3e527403b4484a893fbd8705678cf, type: 2}
+  icon: {fileID: 0}

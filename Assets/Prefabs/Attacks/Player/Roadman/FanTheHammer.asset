@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbfd7871e2cf4548855293d038224c4, type: 3}
+  m_Name: FanTheHammer
+  m_EditorClassIdentifier: 
+  abilityName: Fan the Hammer
+  description: 
+  icon: {fileID: 0}
+  cooldown: 0.5
+  healthCost: 0
+  deliveries:
+  - rid: 6677314699551572167
+  onCastEffects:
+  - rid: 6677314699551572086
+  onHitEffects:
+  - rid: 6677314699551572087
+  attackType: 0
+  damage: 20
+  knockbackForce: 6
+  range: 2.5
+  hitAngle: 120
+  originOffset: {x: 0, y: 1, z: 0.1}
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 14
+  references:
+    version: 2
+    RefIds:
+    - rid: 6677314699551572086
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 2
+        duration: 0.3
+        magnitude: 0.35
+        maxStacks: 1
+    - rid: 6677314699551572087
+      type: {class: KnockbackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        force: 20
+        directionMode: 0
+    - rid: 6677314699551572167
+      type: {class: ProjectileDelivery, ns: , asm: Assembly-CSharp}
+      data:
+        targetFilter: 0
+        projectilePrefab: {fileID: 243842893384600092, guid: 58674617a31910344ab38bf4740a424f, type: 3}
+        speed: 20
+        lifetime: 0.2
+        originOffset: {x: 0, y: 1, z: 0.5}
+        projectileCount: 6
+        spreadAngle: 70
+        pierceCount: 0
+        homingStrength: 0
+        isGrapplingHook: 0

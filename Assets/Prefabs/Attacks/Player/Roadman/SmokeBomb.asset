@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbfd7871e2cf4548855293d038224c4, type: 3}
+  m_Name: SmokeBomb
+  m_EditorClassIdentifier: 
+  abilityName: Smoke Bomb
+  description: 
+  icon: {fileID: 0}
+  cooldown: 0.5
+  healthCost: 0
+  deliveries:
+  - rid: 6677314699551572079
+  onCastEffects:
+  - rid: 6677314699551572080
+  - rid: 6677314699551572082
+  onHitEffects: []
+  attackType: 0
+  damage: 20
+  knockbackForce: 6
+  range: 2.5
+  hitAngle: 120
+  originOffset: {x: 0, y: 1, z: 0.1}
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 14
+  references:
+    version: 2
+    RefIds:
+    - rid: 6677314699551572079
+      type: {class: SelfDelivery, ns: , asm: Assembly-CSharp}
+      data:
+        targetFilter: 1
+    - rid: 6677314699551572080
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 8
+        duration: 4
+        magnitude: 0.8
+        maxStacks: 1
+    - rid: 6677314699551572082
+      type: {class: StatusEffectApplication, ns: , asm: Assembly-CSharp}
+      data:
+        statusType: 6
+        duration: 4
+        magnitude: 0.5
+        maxStacks: 1

@@ -19,8 +19,8 @@ MonoBehaviour:
   moveSpeed: 7
   primaryAttack: {fileID: 11400000, guid: aa4b9e24d57c77844aaab7fb57ebbbe6, type: 2}
   secondaryAttack: {fileID: 11400000, guid: 7b5aeb3c364e5b74988651e03c532ebd, type: 2}
-  skill1a: {fileID: 0}
+  skill1a: {fileID: 11400000, guid: 7510d17e73a9f60478dfaccfd4a1a1ca, type: 2}
   skill1b: {fileID: 0}
-  skill2a: {fileID: 0}
+  skill2a: {fileID: 11400000, guid: 179fb5e2188157a4b8b65dcfb678a61f, type: 2}
   skill2b: {fileID: 0}
   icon: {fileID: 0}

@@ -322,9 +322,13 @@ MonoBehaviour:
   _invertedPathToNearestParent: 
   _directChildren: []
   availableClasses:
-  - {fileID: 0}
   - {fileID: 11400000, guid: ead2848aa336f8a40a7f20c5d8f984f3, type: 2}
   - {fileID: 11400000, guid: 66e12680deaf39d418d0b4ab45d93f58, type: 2}
+  - {fileID: 11400000, guid: 6b7a8dd03f5ed1c4d90c6746c7b9ae16, type: 2}
+  - {fileID: 11400000, guid: 1d1b499352a5c8b4a8e9fb433ecc005d, type: 2}
+  - {fileID: 11400000, guid: 1249cfab24d78684b9be130114261eac, type: 2}
+  - {fileID: 11400000, guid: af39a7c78b612ed4cb4e14a479c45815, type: 2}
+  - {fileID: 11400000, guid: f3c1888a94646f34592cf94b77b3c352, type: 2}
   defaultClassIndex: 0
 --- !u!114 &-6405330273405613007
 MonoBehaviour:

@@ -16,6 +16,7 @@ public class MultiplayerLobbyUI : MonoBehaviour
 
     [Header("Connection Controls")]
     [SerializeField] private TMP_InputField addressOrRoomInput;
+    [SerializeField] private Button startButton;
     [SerializeField] private Button hostButton;
     [SerializeField] private Button joinButton;
     [SerializeField] private TMP_Text statusText;
@@ -33,16 +34,24 @@ public class MultiplayerLobbyUI : MonoBehaviour
 
     private void Start()
     {
+        if (startButton != null)
+        {
+            startButton.onClick.AddListener(OnHostClicked);
+        }
+
         if (hostButton != null)
         {
             hostButton.onClick.AddListener(OnHostClicked);
-            hostButton.interactable = false; // Locked until a class is picked
         }
 
         if (joinButton != null)
         {
             joinButton.onClick.AddListener(OnJoinClicked);
-            joinButton.interactable = false; // Locked until a class is picked
+        }
+
+        if (addressOrRoomInput != null)
+        {
+            addressOrRoomInput.onValueChanged.AddListener(_ => RefreshStartInteractable());
         }
 
         for (int i = 0; i < classButtons.Length; i++)
@@ -56,7 +65,8 @@ public class MultiplayerLobbyUI : MonoBehaviour
 
         if (lobbyPanel != null) lobbyPanel.SetActive(true);
         if (selectedClassText != null) selectedClassText.text = "Select a Class to Continue";
-        UpdateStatus("Choose your class");
+        RefreshStartInteractable();
+        UpdateStatus("Enter room code and choose your class");
     }
 
     private void Update()
@@ -90,9 +100,8 @@ public class MultiplayerLobbyUI : MonoBehaviour
             }
         }
 
-        // Unlock Host and Join buttons now that a class is chosen
-        if (hostButton != null) hostButton.interactable = true;
-        if (joinButton != null) joinButton.interactable = true;
+        // Unlock Start/Host/Join buttons only when both a class and room code are provided
+        RefreshStartInteractable();
 
         // Display the button's label (or fallback to slot number)
         string className = $"Class #{classIndex + 1}";
@@ -107,6 +116,16 @@ public class MultiplayerLobbyUI : MonoBehaviour
 
         if (selectedClassText != null) selectedClassText.text = $"Selected: {className}";
         UpdateStatus("Enter Code; Host or Join");
+    }
+
+    private void RefreshStartInteractable()
+    {
+        bool hasCode = addressOrRoomInput != null && !string.IsNullOrWhiteSpace(addressOrRoomInput.text);
+        bool canStart = selectedClassIndex >= 0 && hasCode;
+
+        if (startButton != null) startButton.interactable = canStart;
+        if (hostButton != null) hostButton.interactable = canStart;
+        if (joinButton != null) joinButton.interactable = canStart;
     }
 
     private void OnHostClicked()
